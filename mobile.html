@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>温室保卫战｜手机适配试玩</title>
+<style>
+:root{background:#1b2a22;color:#eff8e9;font:13px system-ui,sans-serif;--top:max(32px,env(safe-area-inset-top));--bottom:max(44px,env(safe-area-inset-bottom));}
+html,body{margin:0;overflow:hidden;} #view{display:block;position:fixed;top:var(--top);bottom:var(--bottom);left:0;width:100%;height:calc(100dvh - var(--top) - var(--bottom));border:0;}
+header{position:fixed;inset:0 0 auto;height:var(--top);padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:8px;background:#1b2a22}
+button{color:#eef7ec;background:#315841;border:1px solid #70967a;border-radius:6px;padding:4px 10px;font:inherit}
+html:fullscreen{--top:max(26px,env(safe-area-inset-top));--bottom:env(safe-area-inset-bottom,0px);}
+@media(min-height:500px){:root{--bottom:env(safe-area-inset-bottom,0px)}}
+</style>
+<header><span id="label">开发中试玩版 · 严禁无授权商用</span><button id="full" type="button">全屏</button></header>
+<iframe id="view" title="温室保卫战游戏" src="index.html?touch=1" allowfullscreen></iframe>
+<script>
+const frame=document.querySelector('#view'), button=document.querySelector('#full'), label=document.querySelector('#label');
+frame.addEventListener('load',()=>{
+ const doc=frame.contentDocument;if(!doc)return;
+ const css=doc.createElement('style');css.textContent=`
+ @media (orientation:landscape) and (max-height:425px) {
+  #screens {padding:6px 10px;}
+  #screens[data-screen="menu"]{padding:5px clamp(12px,4vw,32px);}
+  #screens[data-screen="menu"] .screen{max-height:none;}
+  #screens[data-screen="menu"] .menu-wrap{align-items:center;}
+  .menu-main{width:min(350px,55vw);}
+  .menu-main h1{font-size:clamp(20px,8vh,30px);line-height:1.06;letter-spacing:2px;margin:0 0 2px}
+  .menu-main .sub{font-size:12px;line-height:1.1;margin:0}
+  .menu-main .brand{margin-bottom:5px;}
+  .menu-main .howto,.menu-side{display:none}
+  .menu-main .btn{font-size:12px;padding:3px 7px;min-height:25px;margin:0 0 4px;border-radius:7px}
+  .menu-sub{gap:4px;margin:0}
+  .menu-sub .btn{margin:0}
+  .menu-foot{font-size:10px;line-height:1.05;gap:3px 8px;margin-top:4px}
+  #screens .panel{overscroll-behavior:contain;touch-action:pan-y;}
+  #screens .panel *{touch-action:pan-y;}
+  #screens:not([data-screen="menu"]) .row:has([data-act="toMap"],[data-act="startMatch"]){position:sticky;bottom:0;background:var(--panel);padding:3px 0;margin-top:8px;z-index:1;}
+  #screens .row .btn{padding:5px 9px;font-size:13px;}
+ }`;
+ doc.head.append(css);
+});
+button.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else{await document.documentElement.requestFullscreen();}}catch{label.textContent='此浏览器不支持全屏，可继续用当前画面试玩';}});
+document.addEventListener('fullscreenchange',()=>{button.textContent=document.fullscreenElement?'退出全屏':'全屏';});
+</script></html>
